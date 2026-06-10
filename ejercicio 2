@@ -1,0 +1,48 @@
+def calcular_promedio(productos):
+    suma=0
+    for producto in productos:
+        suma+=producto[2]  #precio
+    return suma/len(productos)
+def producto_menor_precio(productos):
+    menor=productos[0]
+    for producto in productos:
+        if producto[2]<menor[2]:
+            menor=producto
+    return menor [1]  #nombre del producto
+def sucursal_precio_mas_alto(productos):
+    mayor=productos[0]
+    for producto in productos:
+        if producto[2]>mayor[2]:
+            mayor=producto
+    return mayor [4]  #sucursal
+def productos_vina(productos):
+    lista_vina=[]
+    for producto in productos:
+        if producto[4].lower()=="viña del mar":
+            lista_vina.append(producto)
+        return lista_vina
+productos =[]  # lista para almacenar productos
+for i in range(100):  #ingreso de 100 productos
+    print(f"\n producto {i+1}")
+codigo=input("codigo:")
+nombre=input("nombre producto:")
+precio=float(input("precio:"))
+gramos=float(input("gramos:"))
+sucursal=input("sucursal(cuidad):")
+productos.append([codigo,nombre,precio,gramos,sucursal])
+promedio=calcular_promedio(productos)  # A) precio promedio
+print("\nA) precio promedio:", round(promedio,2))
+menor=producto_menor_precio(productos)  #B) nombre del producto de menor precio
+print("\nB) producto con menor precio:",menor)
+sucursal_mayor=sucursal_precio_mas_alto(productos) #sucursal que tiene el precio mas alto
+print("\nc) sucursal con el precio mas alto:",sucursal_mayor) 
+print("\nd) productos de la sucursal viña del mar:") #productos de viña del mar 
+lista_viña=productos_vina(productos)
+for producto in lista_viña:
+    print("codigo:",producto[0],
+          "nombre:",producto[1],
+          "precio:",producto[2],
+          "gramos:",producto[3])
+
+
+    

@@ -1,0 +1,43 @@
+sexo=["Masculino","Femenino"]
+edades=[10,20,30,40,50,60,70,80,90,100]
+distancias=[0,10,20,30,40,50,60,70,80,90,100]
+tiempos=[0,10,20,30,40,50,60,70,80,90,100]
+for i in range (300):
+    print(f"\nParticipante{i+1}")
+
+    sexo=input("Sexo (Masculino/Femenino):").upper()
+    edades=int(input("Edad:"))
+    distancias=float(input("Distancia recorrida(km):"))
+    tiempos=float(input("Tiempo recorrido(min):"))
+
+    sexo.append(sexo)
+    edades.append(edades)
+    distancias.append(distancias)
+    tiempos.append(tiempos)
+
+    cantidad_mujeres=sexo.count("Femenino")
+    suma_edades_hombres=0
+    cantidad_hombres=0
+    for i in range(len(sexo)):
+        if sexo[i]=="Masculino":
+            suma_edades_hombres+=edades[i]
+            cantidad_hombres+=1
+        if cantidad_hombres>0:
+            promedio_hombres=suma_edades_hombres/cantidad_hombres
+        else: 
+            promedio_hombres=0
+        mayor_8km=0
+        for i in range (len(distancias)):
+            if distancias[i]>8:
+                mayor_8km +=1
+        menor_tiempo=min(tiempos)
+        mayor_distancia=max(distancias)
+        participante_mayor_distancia=distancias.index(mayor_distancia)+1
+    print("\n===== Resultados=====")
+    print("cantidad de mujeres:", cantidad_mujeres)
+    print("Promedio de edad de hombres:", round(promedio_hombres,2))
+    print("Participantes que recorrieron más de 8 km:", mayor_8km)
+    print("Menor tiempo registrado:", menor_tiempo, "minutos")
+    print("Participante con mayor distancia recorrida:", participante_mayor_distancia)
+
+

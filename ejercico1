@@ -1,0 +1,36 @@
+notas=[5.5,4.5,6.0,3.8,4.5,5.2,6.8] #almacena datos de la lista
+print("1. lista de notas ")
+print("\n2. lista de notas:") #mostrar la lista generada
+print(notas)
+cantidad_45=notas.count(4.5) #contas cuantas asignaturas tiene nota 4.5
+print("\n3. cantidad de asignaturas con nota 4.5:")
+print(cantidad_45)
+print("\n4. notas mayores que 5.0:") #mostrar las notas mayores de 5.0
+for nota in notas:
+    if nota > 5.0:
+        print(nota)
+promedio=sum(notas)/len(notas) #mostrar promedio
+print("\n5. promedio del alumno:")
+print(round(promedio,2))
+print("\n6. lista ordenanda con sorted():") #mostrar la lista ordenada y diferencia entre sort() y sorted()
+lista_ordenada=sorted(notas)
+print(lista_ordenada)
+print("\ndiferencia:")
+print("-sort()modifica la lista original.")
+print("-sorted () crea una nueva lista ordenanda sin modificar la origianl.")
+notas_sort=notas.copy()  #ejemplo con sort()
+notas_sort.sort()
+print("lista usando sort():", notas_sort)
+print("\n7. lista al reves:")
+print(list(reversed(notas))) #mostrar lista al reves
+print("\n8. mejor nota:") #mejor nota ingresada
+print(max(notas))
+print("\n9.peor nota:") #peor nota ingresada
+print(min(notas))
+nota_eliminar=3.8 #eliminar una nota elegida
+notas.remove(nota_eliminar)
+print("\n10. lista despues de eliminar la nota", nota_eliminar)
+print (notas)
+
+
+ 
